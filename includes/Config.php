@@ -176,6 +176,7 @@ class Config
             ],
             'discussion' => [
                 'default_settings' => 1,
+                'disable_comments' => 0,
                 'disable_avatars' => 0,
             ],
             'advanced' => [
