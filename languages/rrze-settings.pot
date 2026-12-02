@@ -3183,6 +3183,23 @@ msgstr ""
 msgid "Font Library in Administration"
 msgstr ""
 
+#: includes/WebsiteFunctions/Settings.php:219
+#: includes/WebsiteFunctions/Settings.php:588
+msgid "New Comments"
+msgstr ""
+
+#: includes/WebsiteFunctions/Settings.php:585
+msgid "Block new comments network-wide"
+msgstr ""
+
+#: includes/WebsiteFunctions/Settings.php:587
+msgid "Blocks comments, replies, incoming pingbacks and trackbacks on all websites, including on older posts. Approved comments stay visible."
+msgstr ""
+
+#: includes/WebsiteFunctions/Settings.php:589
+msgid "Moderators can still manage existing comments. Switching this off restores the comment rules for each website and post, including any network-wide comment defaults."
+msgstr ""
+
 #: includes/WebsiteFunctions/Settings.php:218
 #: includes/WebsiteFunctions/Settings.php:579
 msgid "Comment Defaults"
@@ -3229,8 +3246,8 @@ msgstr ""
 msgid "Manage additional emoji rendering, supported Google Fonts integrations and access to the font management page."
 msgstr ""
 
-#: includes/WebsiteFunctions/Settings.php:352
-msgid "Set comment defaults and control avatar display. Some of these settings also write local website options; switching them off does not restore earlier values."
+#: includes/WebsiteFunctions/Settings.php:361
+msgid "Control new comments, comment defaults and avatar display across the network."
 msgstr ""
 
 #: includes/WebsiteFunctions/Settings.php:362
@@ -3389,8 +3406,8 @@ msgstr ""
 msgid "Restrict comments and apply closed defaults"
 msgstr ""
 
-#: includes/WebsiteFunctions/Settings.php:578
-msgid "Requires visitors to log in before commenting across the network. New websites start with comments and pingbacks disabled; new posts and pages default to closed comments unless an explicit status is supplied."
+#: includes/WebsiteFunctions/Settings.php:607
+msgid "Requires visitors to log in before commenting across the network. New websites start with comments and pings closed. On existing websites, new posts can still allow comments according to their discussion settings."
 msgstr ""
 
 #: includes/WebsiteFunctions/Settings.php:580

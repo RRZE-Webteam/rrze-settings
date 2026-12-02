@@ -15,7 +15,9 @@ use function RRZE\Settings\plugin;
 class Discussion extends Main
 {
     /**
-     * Bootstrap plugin feature.
+     * Register the discussion settings enabled by the network.
+     *
+     * @return void
      */
     public function loaded(): void
     {
@@ -30,6 +32,16 @@ class Discussion extends Main
 
             // Only logged-in users can comment.
             add_filter('comments_open', [$this, 'allowCommentsLoggedInOnly'], 10, 2);
+        }
+
+        if (!empty($discussion->disable_comments)) {
+            add_filter('comments_open', '__return_false', PHP_INT_MAX);
+            add_filter('pings_open', '__return_false', PHP_INT_MAX);
+
+            // Core's moderation handler can approve the parent before inserting a reply.
+            add_action('wp_ajax_replyto-comment', [$this, 'rejectModerationReply'], 0);
+            add_filter('comment_row_actions', [$this, 'removeReplyAction']);
+            add_action('admin_enqueue_scripts', [$this, 'hideAddCommentButton']);
         }
 
         if (!empty($discussion) && !empty($discussion->disable_avatars)) {
@@ -84,6 +96,41 @@ class Discussion extends Main
     public function allowCommentsLoggedInOnly(bool $open, int $postId): bool
     {
         return is_user_logged_in() ? $open : false;
+    }
+
+    /**
+     * Reject a new comment or reply from the moderation interface.
+     *
+     * @return void
+     */
+    public function rejectModerationReply(): void
+    {
+        wp_die(esc_html__('Sorry, comments are closed for this item.'), '', ['response' => 403]);
+    }
+
+    /**
+     * Remove the reply action from the comments list and the dashboard.
+     *
+     * @param array<string,string> $actions Available actions for the comment.
+     * @return array<string,string> Actions for moderating the existing comment.
+     */
+    public function removeReplyAction(array $actions): array
+    {
+        unset($actions['reply']);
+        return $actions;
+    }
+
+    /**
+     * Hide the add-comment button in the classic post editor's comments meta box.
+     *
+     * @param string $hookSuffix Current admin page hook.
+     * @return void
+     */
+    public function hideAddCommentButton(string $hookSuffix): void
+    {
+        if ($hookSuffix === 'post.php') {
+            wp_add_inline_style('edit', '#commentsdiv #add-new-comment { display: none; }');
+        }
     }
 
     /**

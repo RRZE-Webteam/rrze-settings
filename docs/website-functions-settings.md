@@ -101,15 +101,32 @@ zugänglich, sofern die WordPress-Version sie bereitstellt.
 
 ## Kommentare und Avatare
 
+### Neue Kommentare
+
+**Neue Kommentare netzwerkweit sperren** schließt die Diskussion auf allen
+bestehenden und künftigen Websites. Die Sperre gilt für Gäste und angemeldete
+Benutzer einschließlich Administratoren. Sie erfasst neue Kommentare, Antworten
+und eingehende Pingbacks und Trackbacks. Das gilt auch für ältere Beiträge,
+Seiten und Medienanhänge, deren Diskussion ausdrücklich geöffnet wurde.
+
+Bereits freigegebene Kommentare bleiben sichtbar. Die Redaktion kann vorhandene
+Kommentare weiterhin freigeben, bearbeiten, als Spam markieren oder löschen.
+Auch redaktionelle Notizen im Block-Editor bleiben verfügbar.
+
+Bei der ersten Installation und beim Update von einer Version ohne diesen
+Schalter ist die Sperre ausgeschaltet. Solange sie aktiv ist, hat sie Vorrang
+vor den Kommentarvorgaben. Beim Ausschalten gelten wieder die Vorgaben des
+Netzwerks und der Websites sowie der gespeicherte Status jedes Beitrags.
+
 ### Kommentarvorgaben
 
-**Kommentare einschränken und geschlossene Vorgaben setzen** kombiniert drei
-Wirkungen:
+**Kommentare einschränken und geschlossene Vorgaben setzen** steuert die
+Anmeldepflicht und die Startwerte neuer Websites.
 
 | Bereich | Wirkung |
 | --- | --- |
 | Alle Websites und vorhandene Inhalte | Nicht angemeldete Besucher können nicht kommentieren. Angemeldete Benutzer können nur bei geöffneten Kommentaren kommentieren. |
-| Neue Beiträge und Seiten | Kommentare werden standardmäßig geschlossen, sofern kein ausdrücklicher Kommentarstatus übergeben wird. Eine ausdrückliche Wahl wird respektiert. |
+| Neue Beiträge und Seiten auf bestehenden Websites | Je nach lokalen Diskussionsvorgaben und gespeichertem Kommentarstatus können angemeldete Benutzer kommentieren. |
 | Neu angelegte Websites | Kommentare sowie eingehende Pingbacks/Trackbacks werden standardmäßig deaktiviert, ausgehende Link-Benachrichtigungen abgeschaltet und die Anmeldepflicht für Kommentare aktiviert. |
 
 Vorhandene Kommentare werden nicht gelöscht. Bestehende Beiträge und Seiten
@@ -210,6 +227,7 @@ Netzwerkeinstellungen werden durch die Überarbeitung der Oberfläche nicht geä
 | Zusätzliche Emoji-Darstellung deaktivieren | Aus |
 | Unterstützte Google-Fonts-Einbindungen deaktivieren | Aus |
 | Schriftartenbibliothek in der Verwaltung sperren | Ein |
+| Neue Kommentare netzwerkweit sperren | Aus |
 | Kommentare einschränken und geschlossene Vorgaben setzen | Ein |
 | WordPress-Avatare deaktivieren | Aus |
 | Löschen von Websites einschränken | Aus |

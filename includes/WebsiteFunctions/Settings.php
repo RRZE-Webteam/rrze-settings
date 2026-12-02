@@ -76,6 +76,7 @@ class Settings extends MainSettings
             $this->siteOptions->advanced->hide_ai_connector_page = !empty($input['hide_ai_connector_page']) ? 1 : 0;
             $this->siteOptions->advanced->disable_font_library_admin = !empty($input['disable_font_library_admin']) ? 1 : 0;
             $this->siteOptions->discussion->default_settings = !empty($input['discussion_default_settings']) ? 1 : 0;
+            $this->siteOptions->discussion->disable_comments = !empty($input['discussion_disable_comments']) ? 1 : 0;
             $this->siteOptions->discussion->disable_avatars = !empty($input['discussion_disable_avatars']) ? 1 : 0;
             $this->siteOptions->metatags->allow_google_notranslate = !empty($input['allow_google_notranslate']) ? 1 : 0;
 
@@ -153,7 +154,7 @@ class Settings extends MainSettings
     }
 
     /**
-     * Register the twelve network settings in their user-facing sections.
+     * Register the network settings in their user-facing sections.
      *
      * @return void
      */
@@ -211,6 +212,14 @@ class Settings extends MainSettings
             [$this, 'disableFontLibraryAdminField'],
             $this->menuPage,
             'rrze-settings-website-functions-appearance'
+        );
+
+        add_settings_field(
+            'discussion_disable_comments',
+            __('New Comments', 'rrze-settings'),
+            [$this, 'discussionDisableCommentsField'],
+            $this->menuPage,
+            'rrze-settings-website-functions-discussion-section'
         );
 
         add_settings_field(
@@ -343,13 +352,13 @@ class Settings extends MainSettings
     }
 
     /**
-     * Explain comment defaults and their persistence in local website options.
+     * Introduce the network controls for comments and avatars.
      *
      * @return void
      */
     public function discussionSectionDescription(): void
     {
-        echo '<p>', esc_html(__('Set comment defaults and control avatar display. Some of these settings also write local website options; switching them off does not restore earlier values.', 'rrze-settings')), '</p>';
+        echo '<p>', esc_html(__('Control new comments, comment defaults and avatar display across the network.', 'rrze-settings')), '</p>';
     }
 
     /**
@@ -562,6 +571,26 @@ class Settings extends MainSettings
     }
 
     /**
+     * Render the network comment switch and explain its effect on existing discussions.
+     *
+     * @return void
+     */
+    public function discussionDisableCommentsField(): void
+    {
+        $this->siteOptions = $this->prepareOptionContainers($this->siteOptions);
+        $this->renderCheckbox(
+            'rrze-settings-discussion-disable-comments',
+            $this->optionName . '[discussion_disable_comments]',
+            $this->siteOptions->discussion->disable_comments,
+            __('Block new comments network-wide', 'rrze-settings')
+        );
+        $this->renderDescription(__('Blocks comments, replies, incoming pingbacks and trackbacks on all websites, including on older posts. Approved comments stay visible.', 'rrze-settings'));
+        $this->renderSettingDetails(__('New Comments', 'rrze-settings'), [
+            __('Moderators can still manage existing comments. Switching this off restores the comment rules for each website and post, including any network-wide comment defaults.', 'rrze-settings'),
+        ]);
+    }
+
+    /**
      * Render the discussion_default_settings control with its scope and consequences.
      *
      * @return void
@@ -575,7 +604,7 @@ class Settings extends MainSettings
             $this->siteOptions->discussion->default_settings,
             __('Restrict comments and apply closed defaults', 'rrze-settings')
         );
-        $this->renderDescription(__('Requires visitors to log in before commenting across the network. New websites start with comments and pingbacks disabled; new posts and pages default to closed comments unless an explicit status is supplied.', 'rrze-settings'));
+        $this->renderDescription(__('Requires visitors to log in before commenting across the network. New websites start with comments and pings closed. On existing websites, new posts can still allow comments according to their discussion settings.', 'rrze-settings'));
         $this->renderSettingDetails(__('Comment Defaults', 'rrze-settings'), [
             __('Existing comments remain stored. Existing posts and pages keep their comment status, but visitors who are not logged in can no longer comment. Logged-in users can comment only where comments are open.', 'rrze-settings'),
             __('For newly created websites, outgoing link notifications and incoming pingbacks/trackbacks are disabled by default, and comment registration is enabled. Existing websites do not receive these initial options retroactively.', 'rrze-settings'),
