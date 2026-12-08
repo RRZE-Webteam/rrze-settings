@@ -26,34 +26,36 @@ class XMLRPC
     }
 
     /**
-     * Load XML-RPC settings
+     * Register the XML-RPC restrictions when the network enables the block.
      *
      * @return void
      */
     public function loaded()
     {
-        // Disables XML-RPC
         if ($this->siteOptions->general->disable_xmlrpc) {
-            // Completely disable XML-RPC
+            // This filter disables XML-RPC methods that require authentication.
             add_filter('xmlrpc_enabled', '__return_false');
-            // Block direct access to xmlrpc.php
             add_action('init', [$this, 'blockXmlrpcRequests']);
         }
     }
 
     /**
-     * Block XML-RPC requests
+     * Send HTTP 403 and stop XML-RPC requests before the server starts.
      *
      * @return void
      */
     public function blockXmlrpcRequests()
     {
-        if (strpos($_SERVER['REQUEST_URI'], 'xmlrpc.php') !== false) {
-            wp_die(
-                esc_html__('XML-RPC services are disabled on this site.', 'rrze-settings'),
-                esc_html__('XML-RPC Disabled', 'rrze-settings'),
-                ['response' => 403]
-            );
+        if (!defined('XMLRPC_REQUEST') || !XMLRPC_REQUEST) {
+            return;
         }
+
+        // The XML-RPC wp_die() handler does not send an HTTP status header.
+        status_header(403);
+        wp_die(
+            esc_html__('XML-RPC services are disabled on this site.', 'rrze-settings'),
+            esc_html__('XML-RPC Disabled', 'rrze-settings'),
+            ['response' => 403]
+        );
     }
 }
