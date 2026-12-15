@@ -31,6 +31,10 @@ class Editor
      */
     public function loaded(): void
     {
+        if (!empty($this->siteOptions->writing->disable_template_editing)) {
+            (new TemplateEditing())->loaded();
+        }
+
         if ($this->shouldDisableCustomCss()) {
             add_filter('block_type_metadata', [$this, 'disableCustomCssSupport']);
         }

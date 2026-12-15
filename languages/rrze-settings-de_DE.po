@@ -539,9 +539,9 @@ msgstr "Quellen und Bibliotheken"
 msgid "Control additional sources offered in the block editor. Hiding a source does not delete content already inserted."
 msgstr "Steuern Sie zusätzliche Quellen im Block-Editor. Das Ausblenden einer Quelle löscht keine bereits eingefügten Inhalte."
 
-#: includes/Writing/Settings.php:159
-msgid "Code and Custom Fields"
-msgstr "Code und eigene Felder"
+#: includes/Writing/Settings.php:162
+msgid "Templates and Editor Tools"
+msgstr "Templates und Editor-Werkzeuge"
 
 #: includes/Writing/Settings.php:160
 msgid "Configure access to editor tools. Each restriction has its own scope; a tool being hidden is not a general content security rule."
@@ -623,6 +623,11 @@ msgstr "Openverse-Medien"
 #: includes/Writing/Settings.php:452
 msgid "Font Library"
 msgstr "Schriftartenbibliothek"
+
+#: includes/Writing/Settings.php:232
+#: includes/Writing/Settings.php:475
+msgid "Block Templates"
+msgstr "Block-Templates"
 
 #: includes/Writing/Settings.php:229
 #: includes/Writing/Settings.php:466
@@ -777,6 +782,18 @@ msgstr "Deaktiviert die Oberfläche der Schriftartenbibliothek im Block-Editor. 
 #: includes/Writing/Settings.php:453
 msgid "The separate font-library administration setting is managed under Advanced. Disabling this restriction alone does not guarantee that a font library will be offered by the active editor and theme."
 msgstr "Die separate Verwaltungsseite der Schriftartenbibliothek wird unter Erweitert gesteuert. Das Abschalten dieser Einschränkung allein garantiert nicht, dass Editor und Theme eine Schriftartenbibliothek anbieten."
+
+#: includes/Writing/Settings.php:472
+msgid "Prevent users from creating and editing block templates"
+msgstr "Erstellen und Bearbeiten von Block-Templates sperren"
+
+#: includes/Writing/Settings.php:474
+msgid "Only network super admins can create, edit, reset or delete block templates. Users can still select existing theme templates for pages, posts and custom post types."
+msgstr "Nur Superadministratoren des Netzwerks dürfen Block-Templates erstellen, bearbeiten, zurücksetzen oder löschen. Für Seiten, Beiträge und andere Inhaltstypen bleiben vorhandene Theme-Vorlagen auswählbar."
+
+#: includes/Writing/Settings.php:476
+msgid "This applies to all websites, including site administrators. Editor exceptions do not override it. Turning it off restores the usual WordPress permissions."
+msgstr "Die Sperre gilt auf allen Websites auch für Website-Administratoren. Editor-Freigaben haben darauf keinen Einfluss. Nach dem Ausschalten gelten wieder die regulären WordPress-Berechtigungen."
 
 #: includes/Writing/Settings.php:464
 msgid "Hide code editing for website users"

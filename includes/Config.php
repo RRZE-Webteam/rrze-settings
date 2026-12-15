@@ -162,6 +162,7 @@ class Config
                 'disable_remote_block_patterns' => 1,
                 'disable_openverse_media' => 1,
                 'disable_font_library_ui' => 1,
+                'disable_template_editing' => 0,
                 'disable_code_editor' => 1,
                 'disable_block_editor_custom_css' => 0,
                 'disable_block_editor_custom_css_themes' => '',

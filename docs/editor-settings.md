@@ -55,7 +55,7 @@ zusätzlichen Freigaben.
 Die Freigaben heben nicht sämtliche Editor-Einschränkungen auf. Quellen- und
 CSS-Einschränkungen gelten weiterhin. Inhaltstyp-Freigaben nehmen den jeweiligen
 Typ zusätzlich vom Code-Editor-Verbot aus; für Websites gibt es dafür eine
-separate Liste im Abschnitt **Code und eigene Felder**.
+separate Liste im Abschnitt **Templates und Editor-Werkzeuge**.
 
 ## Sichern und Bearbeitungssperren
 
@@ -128,7 +128,22 @@ Die separate Verwaltungsseite der Schriftartenbibliothek wird unter
 Weitere Hinweise enthält die [Dokumentation zu Funktionen und Diensten](website-functions-settings.md).
 Andere Plugins können eigene Quellen bereitstellen.
 
-## Code und eigene Felder
+## Templates und Editor-Werkzeuge
+
+### Block-Templates
+
+Mit **Erstellen und Bearbeiten von Block-Templates sperren** dürfen nur noch
+Superadministratoren des Netzwerks Block-Templates erstellen, bearbeiten,
+zurücksetzen oder löschen. Die Sperre gilt auf allen Websites auch für
+Website-Administratoren. Editor-Freigaben haben darauf keinen Einfluss.
+
+Bei Seiten, Beiträgen und anderen Inhaltstypen bleibt die Auswahl vorhandener
+Theme-Vorlagen erhalten. Gibt es keine Vorlagen zur Auswahl, entfällt im
+klassischen Theme auch die Template-Auswahl. Bereits zugewiesene Vorlagen
+und Inhalte bleiben erhalten. Nach dem Ausschalten gelten wieder die
+regulären WordPress-Berechtigungen.
+
+### Weitere Werkzeuge
 
 **Code-Editor:** Das Häkchen blendet die Codebearbeitung im Block-Editor für
 reguläre Website-Benutzer aus. Superadministratoren, freigegebene Inhaltstypen
@@ -181,6 +196,7 @@ für einzelne Inhalte allein löst diese Regel auf Website-Ebene nicht aus.
 | Ableitung aus Heartbeat | Aus |
 | Individuelle Bearbeitungssperre | Aus; Website-Wert 150 Sekunden |
 | Blockverzeichnis, Online-Vorlagen, Openverse, Schriftartenbibliothek ausblenden | Ein |
+| Erstellen und Bearbeiten von Block-Templates sperren | Aus |
 | Code-Editor ausblenden | Ein |
 | Eigenes Block-CSS und Standardbox für eigene Felder deaktivieren | Aus |
 
