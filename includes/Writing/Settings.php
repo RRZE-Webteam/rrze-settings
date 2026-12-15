@@ -67,6 +67,9 @@ class Settings extends MainSettings
         $input['enable_block_editor'] = !empty($input['enable_block_editor']) ? 1 : 0;
         if (is_network_admin()) {
             $input['enable_block_editor_new_sites'] = !empty($input['enable_block_editor_new_sites']) ? 1 : 0;
+            $input['disable_template_editing'] = !empty($input['disable_template_editing']) ? 1 : 0;
+        } else {
+            unset($input['disable_template_editing']);
         }
 
         // Classic editor field values
@@ -156,7 +159,7 @@ class Settings extends MainSettings
                 'description' => __('Control additional sources offered in the block editor. Hiding a source does not delete content already inserted.', 'rrze-settings'),
             ],
             'rrze-settings-writing-tools' => [
-                'title' => __('Code and Custom Fields', 'rrze-settings'),
+                'title' => __('Templates and Editor Tools', 'rrze-settings'),
                 'description' => __('Configure access to editor tools. Each restriction has its own scope; a tool being hidden is not a general content security rule.', 'rrze-settings'),
             ],
             'rrze-settings-writing-plugins' => [
@@ -226,6 +229,7 @@ class Settings extends MainSettings
             ['disable_remote_block_patterns', __('Online Block Patterns', 'rrze-settings'), 'disableRemoteBlockPatternsField', 'rrze-settings-writing-resources', null],
             ['disable_openverse_media', __('Openverse Media', 'rrze-settings'), 'disableOpenverseMediaField', 'rrze-settings-writing-resources', null],
             ['disable_font_library_ui', __('Font Library', 'rrze-settings'), 'disableFontLibraryUIField', 'rrze-settings-writing-resources', null],
+            ['disable_template_editing', __('Block Templates', 'rrze-settings'), 'disableTemplateEditingField', 'rrze-settings-writing-tools', null],
             ['disable_code_editor', __('Code Editor', 'rrze-settings'), 'disableCodeEditorField', 'rrze-settings-writing-tools', null],
             ['code_editor_websites_exceptions', __('Code Editor Exceptions', 'rrze-settings'), 'codeEditorWebsitesExceptionsField', 'rrze-settings-writing-tools', 'rrze-settings-code-editor-websites-exceptions'],
             ['disable_block_editor_custom_css', __('Custom Block CSS', 'rrze-settings'), 'disableBlockEditorCustomCssField', 'rrze-settings-writing-tools', null],
@@ -451,6 +455,25 @@ class Settings extends MainSettings
         $this->renderDescription(__('Disables the font library interface in the block editor. It does not delete installed fonts or change fonts already used by the theme.', 'rrze-settings'));
         $this->renderSettingDetails(__('Font Library', 'rrze-settings'), [
             __('The separate font-library administration setting is managed under Advanced. Disabling this restriction alone does not guarantee that a font library will be offered by the active editor and theme.', 'rrze-settings'),
+        ]);
+    }
+
+    /**
+     * Render the network policy for editing site templates.
+     *
+     * @return void
+     */
+    public function disableTemplateEditingField(): void
+    {
+        $this->renderCheckbox(
+            'rrze-settings-disable-template-editing',
+            sprintf('%s[disable_template_editing]', $this->optionName),
+            $this->siteOptions->writing->disable_template_editing,
+            __('Prevent users from creating and editing block templates', 'rrze-settings')
+        );
+        $this->renderDescription(__('Only network super admins can create, edit, reset or delete block templates. Users can still select existing theme templates for pages, posts and custom post types.', 'rrze-settings'));
+        $this->renderSettingDetails(__('Block Templates', 'rrze-settings'), [
+            __('This applies to all websites, including site administrators. Editor exceptions do not override it. Turning it off restores the usual WordPress permissions.', 'rrze-settings'),
         ]);
     }
 

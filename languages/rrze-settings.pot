@@ -3522,8 +3522,8 @@ msgstr ""
 msgid "Control additional sources offered in the block editor. Hiding a source does not delete content already inserted."
 msgstr ""
 
-#: includes/Writing/Settings.php:159
-msgid "Code and Custom Fields"
+#: includes/Writing/Settings.php:162
+msgid "Templates and Editor Tools"
 msgstr ""
 
 #: includes/Writing/Settings.php:160
@@ -3611,6 +3611,11 @@ msgstr ""
 #: includes/Writing/Settings.php:228
 #: includes/Writing/Settings.php:452
 msgid "Font Library"
+msgstr ""
+
+#: includes/Writing/Settings.php:232
+#: includes/Writing/Settings.php:475
+msgid "Block Templates"
 msgstr ""
 
 #: includes/Writing/Settings.php:229
@@ -3773,6 +3778,18 @@ msgstr ""
 
 #: includes/Writing/Settings.php:453
 msgid "The separate font-library administration setting is managed under Advanced. Disabling this restriction alone does not guarantee that a font library will be offered by the active editor and theme."
+msgstr ""
+
+#: includes/Writing/Settings.php:472
+msgid "Prevent users from creating and editing block templates"
+msgstr ""
+
+#: includes/Writing/Settings.php:474
+msgid "Only network super admins can create, edit, reset or delete block templates. Users can still select existing theme templates for pages, posts and custom post types."
+msgstr ""
+
+#: includes/Writing/Settings.php:476
+msgid "This applies to all websites, including site administrators. Editor exceptions do not override it. Turning it off restores the usual WordPress permissions."
 msgstr ""
 
 #: includes/Writing/Settings.php:464
